@@ -59,6 +59,7 @@ public class CueSheet extends Fragment {
             for (int n = 0; n < cardIndex; n++) cueReader.readLine();
             showCard(cueReader.readLine(), counter, place, instruction, next);
         } catch (IOException failure) {
+            closeReader();
             instruction.setText("Could not open route book.");
             next.setEnabled(false);
         }
@@ -70,6 +71,7 @@ public class CueSheet extends Fragment {
                     showCard(card, counter, place, instruction, next);
                 }
             } catch (IOException failure) {
+                closeReader();
                 instruction.setText("Could not read the next control.");
                 next.setEnabled(false);
             }
@@ -101,14 +103,19 @@ public class CueSheet extends Fragment {
         return label;
     }
 
-    @Override public void onDestroy() {
-        if (cueReader != null) {
-            try {
-                cueReader.close();
-            } catch (IOException ignored) {
-                // The screen is already closing.
-            }
+    @Override public void onDestroyView() {
+        closeReader();
+        super.onDestroyView();
+    }
+
+    private void closeReader() {
+        if (cueReader == null) return;
+        try {
+            cueReader.close();
+        } catch (IOException ignored) {
+            // The next view opens its own reader at the saved card index.
+        } finally {
+            cueReader = null;
         }
-        super.onDestroy();
     }
 }
