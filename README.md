@@ -2,7 +2,7 @@
 
 TrailDeck is an offline Android route book for the 1.4 km Meadow Loop. Follow six cue cards from the trailhead to Meadow gate, time your progress at checkpoints, and save a field note on your phone.
 
-[Download TrailDeck 1.1 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.1/TrailDeck-1.1.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.1)
+[Download TrailDeck 1.2 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.2/TrailDeck-1.2.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.2)
 
 Requires Android 6.0 (API 23) or later. The route is built into the app and works without GPS or an internet connection.
 
