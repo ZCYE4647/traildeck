@@ -1,8 +1,8 @@
 package org.traildeck.routebook;
 
 /**
- * Version 1.3 saved localized sample names in notes and timing records.
- * Keys are String.hashCode values of those built-in labels from the v1.3 tag.
+ * The original build 4 saved localized sample names in notes and timing records.
+ * Keys are String.hashCode values of those built-in labels from commit 9e9f6d8.
  * User-entered note text and custom routes are never passed through this lookup.
  */
 final class LegacyLabels {

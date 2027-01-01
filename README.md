@@ -1,6 +1,6 @@
 # TrailDeck
 
-[Download TrailDeck 1.3.1 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.3.1/TrailDeck-1.3.1.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3.1)
+[Download TrailDeck 1.3 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.3/TrailDeck-1.3.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3)
 
 TrailDeck is a pocket route book for Android 6.0 and newer. Set up a walk, follow checkpoint cards, record splits and keep notes on your phone. You can use all four tabs offline. The app requests no permissions.
 
@@ -44,9 +44,9 @@ TrailDeck · Garden circuit
 
 ## Updates and local data
 
-Install TrailDeck 1.3.1 over 1.2 or 1.3 to keep your saved data. If you upgrade from 1.2, open **Notes** to import your original field note. Routes, progress, times, notes and packing items live in app storage. Clearing app data or uninstalling removes them. Copy or share anything you want to keep before uninstalling. Sharing opens the Android chooser so you decide where to send the text.
+Install TrailDeck 1.3 (build 6) over the previous installation to keep your saved data. If you upgrade from 1.2, open **Notes** to import your original field note. Routes, progress, times, notes and packing items live in app storage. Clearing app data or uninstalling removes them. Copy or share anything you want to keep before uninstalling. Sharing opens the Android chooser so you decide where to send the text.
 
-The published APK uses the same test signing certificate as versions 1.2 and 1.3. The [release page](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3.1) lists its SHA-256 digest.
+The published APK uses the same test signing certificate as earlier builds. The [release page](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3) lists its SHA-256 digest.
 
 ## Build and test
 
