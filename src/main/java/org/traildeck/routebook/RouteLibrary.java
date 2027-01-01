@@ -24,7 +24,6 @@ import java.util.List;
 
 import static org.traildeck.routebook.Ui.add;
 import static org.traildeck.routebook.Ui.dp;
-import static org.traildeck.routebook.Ui.t;
 
 /** A full-height route picker and editor; the host remains on the current card. */
 final class RouteLibrary extends Dialog implements LifecycleEventObserver {
@@ -132,16 +131,16 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
         }
         draft = null;
         name = null;
-        page(t(c, "My routes", "我的路线"), t(c, "Close", "关闭"));
+        page("My routes", "Close");
         String current = Routes.current(c).id;
         boolean samples = false;
         boolean mine = false;
         for (Routes.Route route : Routes.all(c)) {
             if (route.builtIn && !samples) {
-                add(content, Ui.eyebrow(c, t(c, "Sample routes", "示例路线")), 6);
+                add(content, Ui.eyebrow(c, "Sample routes"), 6);
                 samples = true;
             } else if (!route.builtIn && !mine) {
-                add(content, Ui.eyebrow(c, t(c, "Saved on this device", "保存在本机")), 24);
+                add(content, Ui.eyebrow(c, "Saved on this device"), 24);
                 mine = true;
             }
             LinearLayout card = Ui.card(c);
@@ -150,16 +149,16 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
             LinearLayout row = Ui.row(c);
             row.setGravity(Gravity.CENTER_VERTICAL);
             LinearLayout label = Ui.column(c);
-            if (selected) add(label, Ui.eyebrow(c, t(c, "Current", "当前路线")), 0);
+            if (selected) add(label, Ui.eyebrow(c, "Current"), 0);
             add(label, Ui.heading(c, route.name, 20), selected ? 4 : 0);
             int count = route.cues.size();
             String distance = Ui.distance(c, route.cues.get(count - 1).meters);
-            String checkpoint = t(c, "Card ", "站点 ") + (route.index + 1) + " / " + count;
+            String checkpoint = "Card " + (route.index + 1) + " / " + count;
             add(label, Ui.text(c, distance + "   ·   " + checkpoint, 14, Ui.MUTED), 4);
             Ui.weight(row, label, 0);
             if (!route.builtIn) {
                 String action = Routes.pending(c, route.id) == null
-                        ? t(c, "Edit", "编辑") : t(c, "Resume edit", "继续编辑");
+                        ? "Edit" : "Resume edit";
                 Button edit = Ui.link(c, action);
                 edit.setContentDescription(action + " " + route.name);
                 edit.setOnClickListener(v -> edit(route));
@@ -174,12 +173,12 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
             add(content, card, 10);
         }
         String text = Routes.pending(c, Routes.NEW) == null
-                ? t(c, "Create route", "创建路线") : t(c, "Resume route draft", "继续创建路线");
+                ? "Create route" : "Resume route draft";
         Button create = Ui.primary(c, text);
         create.setOnClickListener(v -> edit(null));
         Ui.weight(footer, create, 0);
         if (Routes.pending(c, Routes.NEW) == null) {
-            Button paste = Ui.secondary(c, t(c, "Import text", "导入文本"));
+            Button paste = Ui.secondary(c, "Import text");
             paste.setOnClickListener(v -> importText());
             Ui.weight(footer, paste, 8);
         }
@@ -188,25 +187,22 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
     private void importText() {
         LinearLayout pane = Ui.column(c);
         pane.setPadding(dp(c, 22), dp(c, 12), dp(c, 22), 0);
-        add(pane, Ui.text(c, t(c, "Paste the complete text from Share route. Review the stops before saving a new copy.",
-                "粘贴“分享路线”生成的完整文本，核对各站后再保存为新路线。"), 15, Ui.MUTED), 0);
-        EditText field = Ui.input(c, t(c, "TrailDeck · Route name\n0 m · Start\n500 m · Finish",
-                "TrailDeck · 路线名称\n0 m · 起点\n500 m · 终点"));
+        add(pane, Ui.text(c, "Paste the complete text from Share route. Review the stops before saving a new copy.", 15, Ui.MUTED), 0);
+        EditText field = Ui.input(c, "TrailDeck · Route name\n0 m · Start\n500 m · Finish");
         field.setMinLines(4);
         field.setMaxLines(7);
         field.setGravity(Gravity.START | Gravity.TOP);
         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         add(pane, field, 12);
-        prompt = new AlertDialog.Builder(c).setTitle(t(c, "Import route", "导入路线"))
+        prompt = new AlertDialog.Builder(c).setTitle("Import route")
                 .setView(Ui.scroll(pane))
-                .setNegativeButton(t(c, "Cancel", "取消"), null)
-                .setPositiveButton(t(c, "Review", "核对路线"), null).show();
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Review", null).show();
         prompt.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             RouteDraft parsed = RouteText.read(field.getText().toString());
             if (parsed == null) {
-                error(field, t(c, "Check the title, landmarks and distances. Start at 0 m.",
-                        "请检查标题、地标和累计距离，起点应为 0 米。"));
+                error(field, "Check the title, landmarks and distances. Start at 0 m.");
                 return;
             }
             prompt.dismiss();
@@ -226,17 +222,16 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
     }
 
     private void editor(int focus) {
-        page(editing == null ? t(c, "New route", "新建路线") : t(c, "Edit route", "编辑路线"),
-                t(c, "Back", "返回"));
-        add(content, Ui.eyebrow(c, t(c, "Route name", "路线名称")), 4);
-        name = input(t(c, "e.g. Riverside walk", "例如：河畔步道"), draft.name, RouteDraft.MAX_NAME);
+        page(editing == null ? "New route" : "Edit route",
+                "Back");
+        add(content, Ui.eyebrow(c, "Route name"), 4);
+        name = input("e.g. Riverside walk", draft.name, RouteDraft.MAX_NAME);
         add(content, name, 6);
-        add(content, Ui.text(c, t(c, "Enter meters from the start, in increasing order. Back keeps a draft.",
-                "按顺序填写距起点的累计米数。返回时会保留草稿。"), 14, Ui.MUTED), 12);
+        add(content, Ui.text(c, "Enter meters from the start, in increasing order. Back keeps a draft.", 14, Ui.MUTED), 12);
         int last = draft.points.size() - 1;
         for (int i = 0; i <= last; i++) {
             if (i == last && draft.points.size() < RouteDraft.MAX_POINTS) {
-                Button insert = Ui.secondary(c, t(c, "+ Add checkpoint", "＋ 添加检查点"));
+                Button insert = Ui.secondary(c, "+ Add checkpoint");
                 insert.setOnClickListener(v -> {
                     capture();
                     draft.points.add(last, new RouteDraft.Point("", "", ""));
@@ -247,26 +242,25 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
             point(i, last);
         }
         if (editing != null) {
-            Button remove = Ui.link(c, t(c, "Delete route", "删除路线"));
+            Button remove = Ui.link(c, "Delete route");
             remove.setTextColor(Ui.RED);
-            remove.setOnClickListener(v -> confirm(t(c, "Delete route?", "删除路线？"),
-                    editing.name + "\n\n" + t(c, "This removes the route and its progress. Notes and saved times stay on this device.",
-                            "将删除该路线及其进度。笔记和已保存的计时会保留在本机。"),
-                    t(c, "Delete", "删除"), () -> {
+            remove.setOnClickListener(v -> confirm("Delete route?",
+                    editing.name + "\n\n" + "This removes the route and its progress. Notes and saved times stay on this device.",
+                    "Delete", () -> {
                         Routes.delete(c, editing);
                         finishChange();
                     }));
             add(content, remove, 14);
         }
-        Button discard = Ui.link(c, t(c, "Discard", "放弃修改"));
-        discard.setOnClickListener(v -> confirm(t(c, "Discard draft?", "放弃草稿？"),
-                t(c, "Unsaved changes will be lost.", "未保存的修改将丢失。"),
-                t(c, "Discard", "放弃"), () -> {
+        Button discard = Ui.link(c, "Discard");
+        discard.setOnClickListener(v -> confirm("Discard draft?",
+                "Unsaved changes will be lost.",
+                "Discard", () -> {
                     Routes.remember(c, key, null);
                     library();
                 }));
         footer.addView(discard);
-        Button save = Ui.primary(c, t(c, "Save route", "保存路线"));
+        Button save = Ui.primary(c, "Save route");
         save.setOnClickListener(v -> save());
         Ui.weight(footer, save, 8);
         if (focus >= 0) {
@@ -282,12 +276,12 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
         LinearLayout card = Ui.card(c);
         LinearLayout title = Ui.row(c);
         title.setGravity(Gravity.CENTER_VERTICAL);
-        String label = i == 0 ? t(c, "Start", "起点") : i == last ? t(c, "Finish", "终点")
-                : t(c, "Checkpoint ", "检查点 ") + i;
+        String label = i == 0 ? "Start" : i == last ? "Finish"
+                : "Checkpoint " + i;
         Ui.weight(title, Ui.eyebrow(c, label), 0);
         if (i > 0 && i < last) {
-            Button remove = Ui.link(c, t(c, "Remove", "移除"));
-            remove.setContentDescription(t(c, "Remove ", "移除") + label);
+            Button remove = Ui.link(c, "Remove");
+            remove.setContentDescription("Remove " + label);
             remove.setOnClickListener(v -> {
                 capture();
                 Runnable drop = () -> {
@@ -295,25 +289,25 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
                     editor(i);
                 };
                 if (point.name.isEmpty() && point.instruction.isEmpty() && point.meters.isEmpty()) drop.run();
-                else confirm(t(c, "Remove checkpoint?", "移除检查点？"), label + "  " + point.name,
-                        t(c, "Remove", "移除"), drop);
+                else confirm("Remove checkpoint?", label + "  " + point.name,
+                        "Remove", drop);
             });
             title.addView(remove);
         }
         add(card, title, 0);
         LinearLayout row = Ui.row(c);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        EditText place = input(t(c, "Landmark", "地标名称"), point.name, RouteDraft.MAX_NAME);
-        place.setHint(label + t(c, " landmark", "地标"));
+        EditText place = input("Landmark", point.name, RouteDraft.MAX_NAME);
+        place.setHint(label + " landmark");
         Ui.weight(row, place, 0);
-        EditText meters = input(t(c, "Meters", "米数"), point.meters, 16);
+        EditText meters = input("Meters", point.meters, 16);
         meters.setInputType(InputType.TYPE_CLASS_NUMBER);
         meters.setEnabled(i > 0);
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(c, 92), -2);
         size.leftMargin = dp(c, 8);
         row.addView(meters, size);
         add(card, row, 8);
-        EditText cue = input(t(c, "Directions (optional)", "路线提示（可选）"), point.instruction, RouteDraft.MAX_CUE);
+        EditText cue = input("Directions (optional)", point.instruction, RouteDraft.MAX_CUE);
         cue.setSingleLine(false);
         cue.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
@@ -360,20 +354,20 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
         RouteDraft.Issue issue = draft.validate();
         if (issue != null) {
             if (issue.problem == RouteDraft.Problem.POINT_COUNT)
-                error(name, t(c, "Include a start and a finish.", "请添加起点和终点。"));
-            else if (issue.position == -1) error(name, t(c, "Enter a route name.", "请填写路线名称。"));
+                error(name, "Include a start and a finish.");
+            else if (issue.position == -1) error(name, "Enter a route name.");
             else if (issue.problem == RouteDraft.Problem.POINT_NAME)
-                error(fields.get(issue.position)[0], t(c, "Enter a landmark.", "请填写地标名称。"));
+                error(fields.get(issue.position)[0], "Enter a landmark.");
             else if (issue.problem == RouteDraft.Problem.CUE_LENGTH)
-                error(fields.get(issue.position)[2], t(c, "Shorten the directions.", "请缩短路线提示。"));
+                error(fields.get(issue.position)[2], "Shorten the directions.");
             else if (issue.problem == RouteDraft.Problem.ORDER)
-                error(fields.get(issue.position)[1], t(c, "Enter a distance greater than the previous one.", "累计米数须大于上一站。"));
-            else error(fields.get(issue.position)[1], t(c, "Use whole meters up to 999999.", "请填写不超过 999999 的整数米数。"));
+                error(fields.get(issue.position)[1], "Enter a distance greater than the previous one.");
+            else error(fields.get(issue.position)[1], "Use whole meters up to 999999.");
             return;
         }
         for (Routes.Route route : Routes.all(c)) {
             if (!route.id.equals(key) && route.name.equalsIgnoreCase(draft.name.trim())) {
-                error(name, t(c, "A route already has this name.", "已有同名路线。"));
+                error(name, "A route already has this name.");
                 return;
             }
         }
@@ -382,16 +376,15 @@ final class RouteLibrary extends Dialog implements LifecycleEventObserver {
             finishChange();
         };
         if (editing != null && editing.index > 0 && !draft.samePath(Routes.original(c, key))) {
-            confirm(t(c, "Reset progress?", "重置进度？"),
-                    t(c, "The checkpoints changed. Saving will return this route to the start.",
-                            "检查点已更改。保存后，这条路线将回到起点。"),
-                    t(c, "Save and reset", "保存并重置"), apply);
+            confirm("Reset progress?",
+                    "The checkpoints changed. Saving will return this route to the start.",
+                    "Save and reset", apply);
         } else apply.run();
     }
 
     private void confirm(String title, String body, String action, Runnable confirmed) {
         prompt = new AlertDialog.Builder(c).setTitle(title).setMessage(body)
-                .setNegativeButton(t(c, "Cancel", "取消"), null)
+                .setNegativeButton("Cancel", null)
                 .setPositiveButton(action, (dialog, which) -> confirmed.run()).show();
     }
 

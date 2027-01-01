@@ -10,7 +10,7 @@ import java.util.Map;
  * Run at the project root (swap ':' for ';' in the java classpath on Windows):
  * <pre>
  * javac -encoding UTF-8 --release 8 -cp "$ANDROID_HOME/platforms/android-35/android.jar" -d build/notes-test \
- *     src/main/java/org/traildeck/routebook/NoteStore.java tests/NoteStoreTest.java
+ *     src/main/java/org/traildeck/routebook/LegacyLabels.java src/main/java/org/traildeck/routebook/NoteStore.java tests/NoteStoreTest.java
  * java -ea -cp "build/notes-test:$ANDROID_HOME/platforms/android-35/android.jar" org.traildeck.routebook.NoteStoreTest
  * </pre>
  */
@@ -46,7 +46,7 @@ public final class NoteStoreTest {
 
     public static void main(String[] args) {
         Map<String, Object> data = new HashMap<>();
-        String old = "  Old route note\n脚印 🦊  ";
+        String old = "  Old route note\nFox tracks by the café 🦊  ";
         data.put("note", old);
         SharedPreferences prefs = memory(data);
         NoteStore store = new NoteStore(prefs, "Meadow");

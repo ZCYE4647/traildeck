@@ -66,8 +66,16 @@ final class NoteStore {
     Note get(String id) {
         String text = prefs.getString(BODY + id, null);
         if (text == null) return null;
-        return new Note(prefs.getString("id/" + id, id),
-                prefs.getString("route/" + id, ""), prefs.getString("place/" + id, ""),
+        String route = prefs.getString("route/" + id, "");
+        String place = prefs.getString("place/" + id, "");
+        String title = LegacyLabels.title(route);
+        String landmark = LegacyLabels.place(place);
+        // Old notes have no route ID. Match the title and any saved landmark together.
+        if (!title.equals(route) && (place.isEmpty() || !landmark.equals(place))) {
+            route = title;
+            place = landmark;
+        }
+        return new Note(prefs.getString("id/" + id, id), route, place,
                 text, prefs.getInt("tag/" + id, 0), prefs.getLong("created/" + id, 0));
     }
 

@@ -3,9 +3,9 @@ package org.traildeck.routebook;
 public final class RouteTextTest {
     public static void main(String[] args) {
         RouteDraft d = new RouteDraft();
-        d.name = "Woodland · 林间";
+        d.name = "Woodland · Ridge loop";
         d.points.add(new RouteDraft.Point("Gate", "0", "Cross the path.\n\n> Follow blue."));
-        d.points.add(new RouteDraft.Point("亭子", "780", ""));
+        d.points.add(new RouteDraft.Point("Hillside café", "780", ""));
         d.points.add(new RouteDraft.Point("Gate", "1037", "100 m · Finish"));
         String text = RouteText.write(d);
         assert d.matches(RouteText.read(text));

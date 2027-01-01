@@ -22,7 +22,6 @@ import androidx.fragment.app.Fragment;
 import java.util.LinkedHashMap;
 
 import static org.traildeck.routebook.Ui.add;
-import static org.traildeck.routebook.Ui.t;
 
 public class PackingList extends Fragment {
     private PackStore store;
@@ -39,17 +38,17 @@ public class PackingList extends Fragment {
     @Override public View onCreateView(LayoutInflater inflater, ViewGroup parent, Bundle state) {
         Context c = requireContext();
         LinkedHashMap<String, String> basics = new LinkedHashMap<>();
-        basics.put("water", t(c, "Water bottle", "水壶"));
-        basics.put("food", t(c, "Trail snacks", "路餐和零食"));
-        basics.put("map", t(c, "Route map", "路线地图"));
-        basics.put("shell", t(c, "Rain jacket", "防雨外套"));
-        basics.put("phone", t(c, "Charged phone", "已充电的手机"));
-        basics.put("kit", t(c, "First aid kit", "急救包"));
+        basics.put("water", "Water bottle");
+        basics.put("food", "Trail snacks");
+        basics.put("map", "Route map");
+        basics.put("shell", "Rain jacket");
+        basics.put("phone", "Charged phone");
+        basics.put("kit", "First aid kit");
         store = new PackStore(c.getSharedPreferences("packing-list", Context.MODE_PRIVATE), basics);
 
         LinearLayout page = Ui.page(c);
         scroll = Ui.scroll(page);
-        add(page, Ui.heading(c, t(c, "Packing list", "行装清单"), 30), 0);
+        add(page, Ui.heading(c, "Packing list", 30), 0);
         LinearLayout overview = Ui.card(c);
         summary = Ui.heading(c, "", 21);
         summary.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -59,16 +58,16 @@ public class PackingList extends Fragment {
         progress.setProgressBackgroundTintList(ColorStateList.valueOf(Ui.MINT));
         progress.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         add(overview, progress, 6);
-        add(overview, Ui.text(c, t(c, "One list for all your routes.", "所有路线共用这份清单。"),
+        add(overview, Ui.text(c, "One list for all your routes.",
                 15, Ui.MUTED), 6);
         add(page, overview, 14);
 
         LinearLayout actions = Ui.row(c);
-        Button create = Ui.primary(c, t(c, "Add item", "添加物品"));
+        Button create = Ui.primary(c, "Add item");
         create.setOnClickListener(v -> edit(null, ""));
-        share = Ui.secondary(c, t(c, "Share", "分享"));
+        share = Ui.secondary(c, "Share");
         share.setOnClickListener(v -> {
-            String title = t(c, "TrailDeck · Packing list", "TrailDeck · 行装清单");
+            String title = "TrailDeck · Packing list";
             Ui.share(c, title, store.asText(title));
         });
         Ui.weight(actions, create, 0);
@@ -78,7 +77,7 @@ public class PackingList extends Fragment {
         int x = Ui.dp(c, 12), y = Ui.dp(c, 4);
         list.setPadding(x, y, x, y);
         add(page, list, 14);
-        reset = Ui.link(c, t(c, "Reset checks", "清空勾选"));
+        reset = Ui.link(c, "Reset checks");
         reset.setOnClickListener(v -> confirmReset());
         add(page, reset, 8);
         renderItems();
@@ -122,8 +121,8 @@ public class PackingList extends Fragment {
                 updateProgress();
             });
             Ui.weight(row, check, 0);
-            Button change = Ui.link(c, t(c, "Edit", "编辑"));
-            change.setContentDescription(t(c, "Edit ", "编辑") + item.name);
+            Button change = Ui.link(c, "Edit");
+            change.setContentDescription("Edit " + item.name);
             change.setMinWidth(Ui.dp(c, 56));
             change.setOnClickListener(v -> edit(item, item.name));
             row.addView(change, -2, -2);
@@ -136,9 +135,8 @@ public class PackingList extends Fragment {
         Context c = requireContext();
         int packed = store.packed(), size = store.items.size();
         String count = packed + " / " + size;
-        if (size == 0) summary.setText(t(c, "Add your first item", "添加第一件物品"));
-        else if (size == packed) summary.setText(String.format(t(c, "All packed · %s", "全部已装好 · %s"), count));
-        else summary.setText(t(c, count + " packed", "已装好 " + count + " 件"));
+        if (size == 0) summary.setText(R.string.empty_pack);
+        else summary.setText(c.getString(size == packed ? R.string.pack_ready : R.string.pack_progress, count));
         progress.setMax(Math.max(1, size));
         progress.setProgress(packed);
         reset.setEnabled(packed > 0);
@@ -151,7 +149,7 @@ public class PackingList extends Fragment {
         LinearLayout form = Ui.column(c);
         int x = Ui.dp(c, 22);
         form.setPadding(x, Ui.dp(c, 12), x, 0);
-        input = Ui.input(c, t(c, "Item name", "物品名称"));
+        input = Ui.input(c, "Item name");
         input.setSingleLine(true);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
         input.setText(text);
@@ -159,12 +157,12 @@ public class PackingList extends Fragment {
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
         add(form, input, 0);
         AlertDialog.Builder builder = new AlertDialog.Builder(c)
-                .setTitle(item == null ? t(c, "Add item", "添加物品") : t(c, "Edit item", "编辑物品"))
+                .setTitle(item == null ? "Add item" : "Edit item")
                 .setView(form)
-                .setNegativeButton(t(c, "Cancel", "取消"), null)
-                .setPositiveButton(item == null ? t(c, "Add", "添加") : t(c, "Save", "保存"), null);
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton(item == null ? "Add" : "Save", null);
         if (item != null) {
-            builder.setNeutralButton(t(c, "Remove", "移除"), (d, which) -> confirmRemove(item));
+            builder.setNeutralButton("Remove", (d, which) -> confirmRemove(item));
         }
         AlertDialog editor = builder.show();
         dialog = editor;
@@ -176,7 +174,7 @@ public class PackingList extends Fragment {
         save.setOnClickListener(v -> {
             String name = input.getText().toString().replace('\n', ' ').replace('\r', ' ').trim();
             if (name.isEmpty()) {
-                input.setError(t(c, "Enter an item name", "请填写物品名称"));
+                input.setError("Enter an item name");
                 return;
             }
             if (item == null) store.add(name);
@@ -195,10 +193,10 @@ public class PackingList extends Fragment {
     private void confirmRemove(PackStore.Item item) {
         Context c = requireContext();
         dialog = new AlertDialog.Builder(c)
-                .setTitle(t(c, "Remove item?", "移除物品？"))
+                .setTitle("Remove item?")
                 .setMessage(item.name)
-                .setNegativeButton(t(c, "Cancel", "取消"), null)
-                .setPositiveButton(t(c, "Remove", "移除"), (d, which) -> {
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Remove", (d, which) -> {
                     store.remove(item);
                     renderItems();
                 }).show();
@@ -207,10 +205,10 @@ public class PackingList extends Fragment {
     private void confirmReset() {
         Context c = requireContext();
         dialog = new AlertDialog.Builder(c)
-                .setTitle(t(c, "Reset checks?", "清空勾选？"))
-                .setMessage(t(c, "Keep every item and uncheck the whole list.", "保留全部物品，取消所有勾选。"))
-                .setNegativeButton(t(c, "Cancel", "取消"), null)
-                .setPositiveButton(t(c, "Reset", "清空勾选"), (d, which) -> {
+                .setTitle("Reset checks?")
+                .setMessage("Keep every item and uncheck the whole list.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Reset", (d, which) -> {
                     store.resetChecks();
                     renderItems();
                     scroll.scrollTo(0, 0);

@@ -1,6 +1,8 @@
 package org.traildeck.routebook;
 
-import android.app.AlertDialog;
+import android.content.Context;
+import android.content.res.Configuration;
+import java.util.Locale;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -26,7 +28,12 @@ public class RouteActivity extends FragmentActivity {
     private final TextView[] nav = new TextView[SECTIONS.length];
     private String section;
     private Button routes;
-    private AlertDialog languageDialog;
+
+    @Override protected void attachBaseContext(Context base) {
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocale(Locale.ENGLISH);
+        super.attachBaseContext(base.createConfigurationContext(config));
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -52,7 +59,7 @@ public class RouteActivity extends FragmentActivity {
     private LinearLayout header() {
         LinearLayout bar = row(this);
         int inset = dp(this, Math.max(12, (getResources().getConfiguration().screenWidthDp - 620) / 2));
-        bar.setPadding(inset, dp(this, 3), Math.max(0,inset - dp(this, 8)), dp(this, 3));
+        bar.setPadding(inset, dp(this, 3), inset, dp(this, 3));
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.trail_mark);
         bar.addView(logo, dp(this, 32), dp(this, 32));
@@ -63,7 +70,7 @@ public class RouteActivity extends FragmentActivity {
         if (android.os.Build.VERSION.SDK_INT >= 26)
             title.setAutoSizeTextTypeUniformWithConfiguration(12, 21, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         weight(bar, title, 8);
-        routes = link(this, t(this, "My routes", "路线库"));
+        routes = link(this, "My routes");
         if (!compact) routes.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_layers, 0, 0, 0);
         routes.setCompoundDrawablePadding(dp(this, 6));
         routes.setOnClickListener(v -> {
@@ -71,39 +78,12 @@ public class RouteActivity extends FragmentActivity {
             if (f instanceof CueSheet) ((CueSheet) f).showLibrary();
         });
         bar.addView(routes, -2, -2);
-        Button lang = link(this, "");
-        lang.setContentDescription(t(this, "Language", "语言"));
-        lang.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_globe, 0, 0, 0);
-        lang.setPadding(dp(this, 12), dp(this, 12), dp(this, 12), dp(this, 12));
-        lang.setOnClickListener(v -> pickLanguage());
-        bar.addView(lang, dp(this, 48), dp(this, 48));
         return bar;
     }
 
-    private void pickLanguage() {
-        String[] labels = {t(this, "Device language", "跟随系统"), "English", "简体中文"};
-        String[] codes = {"", "en", "zh"};
-        String current = language(this);
-        int selected = "en".equals(current) ? 1 : "zh".equals(current) ? 2 : 0;
-        languageDialog = new AlertDialog.Builder(this).setTitle("Language  ·  语言")
-                .setSingleChoiceItems(labels, selected, (dialog, which) -> {
-                    dialog.dismiss();
-                    if (which == selected) return;
-                    getSharedPreferences("preferences", 0).edit().putString("language", codes[which]).apply();
-                    recreate();
-                })
-                .setNegativeButton(t(this, "Cancel", "取消"), null).show();
-    }
-
-    @Override protected void onDestroy() {
-        if (languageDialog != null) languageDialog.dismiss();
-        languageDialog = null;
-        super.onDestroy();
-    }
-
     private LinearLayout bottomBar() {
-        String[] labels = {t(this, "Route", "路线"), t(this, "Splits", "计时"),
-                t(this, "Notes", "笔记"), t(this, "Pack", "行装")};
+        String[] labels = {"Route", "Splits",
+                "Notes", "Pack"};
         LinearLayout bar = row(this);
         bar.setBackgroundColor(WHITE);
         int pad = dp(this, 6);

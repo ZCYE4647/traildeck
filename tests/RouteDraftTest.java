@@ -30,8 +30,8 @@ public final class RouteDraftTest {
         draft = loop();
         check(draft.validate() == null, "A loop can end at its starting landmark");
         check(draft.matches(loop()), "Identical route should not need a draft");
-        draft.name = "运河环线";
-        draft.points.get(0).instruction = "沿水边走。";
+        draft.name = "Café trail";
+        draft.points.get(0).instruction = "Follow the towpath.";
         check(!draft.matches(loop()), "Cue and title changes need a draft");
         check(draft.samePath(loop()), "Cue and title edits should retain progress");
 
@@ -47,7 +47,7 @@ public final class RouteDraftTest {
         draft.points.get(1).meters = "999999";
         check(draft.validate() == null, "Maximum accepted distance");
         check(!draft.samePath(loop()), "A distance change should reset progress");
-        draft.points.get(1).meters = "５５０";
+        draft.points.get(1).meters = "\uFF15\uFF15\uFF10";
         check(draft.samePath(loop()), "Unicode decimal digits should be accepted");
         draft.points.get(1).name = "Bridge";
         check(!draft.samePath(loop()), "A landmark change should reset progress");

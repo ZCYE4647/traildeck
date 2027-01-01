@@ -44,7 +44,10 @@ final class ClockStore {
 
     private SessionClock decode(JSONObject json) throws JSONException {
         long now = SystemClock.elapsedRealtime();
-        SessionClock clock = new SessionClock(json.getString("id"), json.getString("title"),
+        String routeId = json.getString("id");
+        boolean sample = "meadow".equals(routeId) || "practice".equals(routeId);
+        String title = json.getString("title");
+        SessionClock clock = new SessionClock(routeId, sample ? LegacyLabels.title(title) : title,
                 json.getLong("date"), now);
         if (clock.restore(json.getLong("time"), json.optBoolean("running"),
                 json.optLong("at"), now, json.optInt("boot", -1), boot,
@@ -54,7 +57,8 @@ final class ClockStore {
         JSONArray splits = json.getJSONArray("splits");
         for (int i = 0; i < splits.length(); i++) {
             JSONObject split = splits.getJSONObject(i);
-            clock.splits.add(new SessionClock.Split(split.getString("name"), split.getLong("time")));
+            String place = split.getString("name");
+            clock.splits.add(new SessionClock.Split(sample ? LegacyLabels.place(place) : place, split.getLong("time")));
         }
         return clock;
     }

@@ -13,8 +13,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-import static org.traildeck.routebook.Ui.t;
-
 final class Routes {
     private static final String MEADOW = "meadow";
     private static final String PRACTICE = "practice";
@@ -58,39 +56,34 @@ final class Routes {
     }
 
     static Route meadow(Context c) {
-        return new Route(c, MEADOW, t(c, "Meadow Loop", "草甸环线"), Arrays.asList(
-                new Cue(t(c, "Trailhead", "步道起点"), 0,
-                        t(c, "Face the map kiosk. Take the gravel path on its left.", "面向地图指示牌，走左边的碎石小径。")),
-                new Cue(t(c, "Split oak", "双干橡树"), 240,
-                        t(c, "At the fork, keep the split oak on your right.", "在岔路口沿橡树左侧前行，让双干橡树位于你的右手边。")),
-                new Cue(t(c, "Stone arch", "石拱门"), 510,
-                        t(c, "Go under the arch and follow the blue waymarks uphill.", "穿过石拱门，沿蓝色标记上坡。")),
-                new Cue(t(c, "North ridge", "北山脊"), 780,
-                        t(c, "At the bench, leave the ridge along the steps.", "在长椅处沿台阶离开山脊。")),
-                new Cue(t(c, "Footbridge", "人行桥"), 1100,
-                        t(c, "Cross the creek. Turn left at the yellow post.", "过溪后，在黄色路桩处左转。")),
-                new Cue(t(c, "Meadow gate", "草甸入口"), 1400,
-                        t(c, "Return your punch card at the shelter.", "在休息亭交回打卡卡片。"))
+        return new Route(c, MEADOW, "Meadow Loop", Arrays.asList(
+                new Cue("Trailhead", 0,
+                        "Face the map kiosk. Take the gravel path on its left."),
+                new Cue("Split oak", 240,
+                        "At the fork, keep the split oak on your right."),
+                new Cue("Stone arch", 510,
+                        "Go under the arch and follow the blue waymarks uphill."),
+                new Cue("North ridge", 780,
+                        "At the bench, leave the ridge along the steps."),
+                new Cue("Footbridge", 1100,
+                        "Cross the creek. Turn left at the yellow post."),
+                new Cue("Meadow gate", 1400,
+                        "Return your punch card at the shelter.")
         ), true);
     }
 
     private static Route practice(Context c) {
-        return new Route(c, PRACTICE, t(c, "Practice loop", "练习环线"), Arrays.asList(
-                new Cue(t(c, "Start line", "起点线"), 0,
-                        t(c, "A sample route for trying the app. Start the clock in Splits, then advance a card.",
-                                "这是一条供体验应用的示例路线。在分段计时页启动计时器，然后切换到下一站。")),
-                new Cue(t(c, "First bend", "第一个弯道"), 100,
-                        t(c, "Record a split. The clock keeps running while you browse the route.",
-                                "记录一个分段。查看路线时，计时器会继续运行。")),
-                new Cue(t(c, "Halfway marker", "半程标记"), 200,
-                        t(c, "Write a note here. It will be linked to this checkpoint.",
-                                "写一条笔记，笔记会关联到这个检查点。")),
-                new Cue(t(c, "Last bend", "最后一个弯道"), 300,
-                        t(c, "Try pausing the clock, then resume for the final stretch.",
-                                "试着暂停计时，再继续计时并走完最后一程。")),
-                new Cue(t(c, "Finish line", "终点线"), 400,
-                        t(c, "Finish your session in Splits to save the times.",
-                                "到分段计时页结束本次计时并保存成绩。"))
+        return new Route(c, PRACTICE, "Practice loop", Arrays.asList(
+                new Cue("Start line", 0,
+                        "A sample route for trying the app. Start the clock in Splits, then advance a card."),
+                new Cue("First bend", 100,
+                        "Record a split. The clock keeps running while you browse the route."),
+                new Cue("Halfway marker", 200,
+                        "Write a note here. It will be linked to this checkpoint."),
+                new Cue("Last bend", 300,
+                        "Try pausing the clock, then resume for the final stretch."),
+                new Cue("Finish line", 400,
+                        "Finish your session in Splits to save the times.")
         ), true);
     }
 

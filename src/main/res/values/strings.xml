@@ -1,0 +1,5 @@
+<resources>
+    <string name="empty_pack">Add your first item</string>
+    <string name="pack_ready">All packed · %1$s</string>
+    <string name="pack_progress">%1$s packed</string>
+</resources>

@@ -25,25 +25,15 @@ final class Ui {
 
     private Ui() {}
 
-    static String language(Context c) {
-        return c.getSharedPreferences("preferences", 0).getString("language", "");
-    }
-
-    static String t(Context c, String en, String zh) {
-        String lang = language(c);
-        if (lang.isEmpty()) lang = Locale.getDefault().getLanguage();
-        return "zh".equals(lang) ? zh : en;
-    }
-
     static int dp(Context c, int value) {
         return Math.round(value * c.getResources().getDisplayMetrics().density);
     }
 
     static String distance(Context c, int m) {
-        if (m < 1000) return m + t(c, " m", " 米");
+        if (m < 1000) return m + " m";
         String whole = Integer.toString(m / 1000);
         if (m % 1000 != 0) whole += "." + String.format(Locale.ROOT, "%03d", m % 1000).replaceFirst("0+$", "");
-        return whole + t(c, " km", " 公里");
+        return whole + " km";
     }
 
     static GradientDrawable bg(Context c, int color, int radius) {
@@ -178,15 +168,15 @@ final class Ui {
 
     static void share(Context c, String subject, String body) {
         if (body.length() > 100000) {
-            Toast.makeText(c, t(c, "Shorten the text before sharing.", "内容过长，请精简后再分享。"), Toast.LENGTH_LONG).show();
+            Toast.makeText(c, "Shorten the text before sharing.", Toast.LENGTH_LONG).show();
             return;
         }
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, subject).putExtra(Intent.EXTRA_TEXT, body);
         try {
-            c.startActivity(Intent.createChooser(send, t(c, "Share with", "分享至")));
+            c.startActivity(Intent.createChooser(send, "Share with"));
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(c, t(c, "No sharing app available", "没有可用的分享应用"), Toast.LENGTH_SHORT).show();
+            Toast.makeText(c, "No sharing app available", Toast.LENGTH_SHORT).show();
         }
     }
 }

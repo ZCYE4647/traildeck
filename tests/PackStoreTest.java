@@ -8,7 +8,7 @@ import java.util.LinkedHashMap;
  * Run at the project root (swap ':' for ';' in the java classpath on Windows):
  * <pre>
  * javac -encoding UTF-8 --release 8 -cp "$ANDROID_HOME/platforms/android-35/android.jar" -d build/pack-test \
- *     src/main/java/org/traildeck/routebook/NoteStore.java src/main/java/org/traildeck/routebook/PackStore.java \
+ *     src/main/java/org/traildeck/routebook/LegacyLabels.java src/main/java/org/traildeck/routebook/NoteStore.java src/main/java/org/traildeck/routebook/PackStore.java \
  *     tests/NoteStoreTest.java tests/PackStoreTest.java
  * java -ea -cp "build/pack-test:$ANDROID_HOME/platforms/android-35/android.jar" org.traildeck.routebook.PackStoreTest
  * </pre>
@@ -23,24 +23,24 @@ public final class PackStoreTest {
         assert store.items.size() == 2 && store.packed() == 0;
         store.check(store.items.get(0), true);
         store.rename(store.items.get(1), "Detailed map");
-        labels.put("water", "饮用水");
-        labels.put("map", "地图");
+        labels.put("water", "Water bottle");
+        labels.put("map", "Route map");
         store = new PackStore(prefs, labels);
-        assert store.packed() == 1 && store.items.get(0).name.equals("饮用水");
+        assert store.packed() == 1 && store.items.get(0).name.equals("Water bottle");
         assert store.items.get(1).name.equals("Detailed map");
         store.add("Apples, pears 🍐");
         store.check(store.items.get(2), true);
         store.remove(store.items.get(1));
         store = new PackStore(prefs, labels);
         assert store.items.size() == 2 && store.packed() == 2;
-        assert store.asText("Pack").equals("Pack\n[x] 饮用水\n[x] Apples, pears 🍐");
+        assert store.asText("Pack").equals("Pack\n[x] Water bottle\n[x] Apples, pears 🍐");
         store.resetChecks();
         store = new PackStore(prefs, labels);
         assert store.packed() == 0 && store.items.size() == 2;
-        assert store.asText("Pack").equals("Pack\n[ ] 饮用水\n[ ] Apples, pears 🍐");
+        assert store.asText("Pack").equals("Pack\n[ ] Water bottle\n[ ] Apples, pears 🍐");
         store.remove(store.items.get(0));
         store.remove(store.items.get(0));
         assert new PackStore(prefs, labels).items.isEmpty();
-        System.out.println("Packing list persistence, localization, sharing and reset passed");
+        System.out.println("Packing list persistence, updated defaults, sharing and reset passed");
     }
 }

@@ -8,7 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.UUID;
 
-/** A single ordered list across routes. Only user-defined labels override the localized defaults. */
+/** A single ordered list across routes. Only user-defined labels override the defaults. */
 final class PackStore {
     static final class Item {
         final String id;

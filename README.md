@@ -1,13 +1,13 @@
 # TrailDeck
 
-[Download TrailDeck 1.3 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.3/TrailDeck-1.3.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3) · [简体中文](README.zh-CN.md)
+[Download TrailDeck 1.3.1 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.3.1/TrailDeck-1.3.1.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3.1)
 
 TrailDeck is a pocket route book for Android 6.0 and newer. Set up a walk, follow checkpoint cards, record splits and keep notes on your phone. You can use all four tabs offline. The app requests no permissions.
 
 <p>
   <img src="docs/route.png" width="24%" alt="Stone arch checkpoint on the Meadow Loop">
   <img src="docs/clock.png" width="24%" alt="Course clock with two checkpoint splits">
-  <img src="docs/journal.png" width="24%" alt="Field notes including a note migrated from 1.2">
+  <img src="docs/journal.png" width="24%" alt="Field notes at North ridge and Stone arch">
   <img src="docs/pack.png" width="24%" alt="Packing list with three items checked">
 </p>
 
@@ -22,7 +22,7 @@ Open **My routes** and pick **Practice loop** for a five-stop walkthrough. **Mea
 | Notes | Add a note at the current checkpoint. Use a tag for trail conditions, weather, wildlife or gear. Search by text, place, route or tag. |
 | Pack | Customize the shared checklist before a trip. **Reset checks** clears the checkmarks and keeps the items. |
 
-Changing cards never starts or stops the clock. Switching to another route while timing labels new entries as manual splits. The globe in the header switches between the device language, English and Simplified Chinese.
+Changing cards never starts or stops the clock. Switching to another route while timing labels new entries as manual splits.
 
 ## Make and exchange routes
 
@@ -44,9 +44,9 @@ TrailDeck · Garden circuit
 
 ## Updates and local data
 
-Install 1.3 over 1.2 to keep the old field note. It appears in **Notes** on first use. Routes, progress, times, notes and packing items live in app storage. Clearing app data or uninstalling removes them. Copy or share anything you want to keep before uninstalling. Sharing opens the Android chooser so you decide where to send the text.
+Install TrailDeck 1.3.1 over 1.2 or 1.3 to keep your saved data. If you upgrade from 1.2, open **Notes** to import your original field note. Routes, progress, times, notes and packing items live in app storage. Clearing app data or uninstalling removes them. Copy or share anything you want to keep before uninstalling. Sharing opens the Android chooser so you decide where to send the text.
 
-The published APK uses the same test signing certificate as version 1.2. The [release page](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3) lists its SHA-256 digest.
+The published APK uses the same test signing certificate as versions 1.2 and 1.3. The [release page](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3.1) lists its SHA-256 digest.
 
 ## Build and test
 
