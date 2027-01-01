@@ -1,23 +1,60 @@
 # TrailDeck
 
-TrailDeck is an offline Android route book for the 1.4 km Meadow Loop. Follow six cue cards from the trailhead to Meadow gate, time your progress at checkpoints, and save a field note on your phone.
+[Download TrailDeck 1.3 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.3/TrailDeck-1.3.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3) · [简体中文](README.zh-CN.md)
 
-[Download TrailDeck 1.2 for Android](https://github.com/ZCYE4647/traildeck/releases/download/v1.2/TrailDeck-1.2.apk) · [Release notes](https://github.com/ZCYE4647/traildeck/releases/tag/v1.2)
+TrailDeck is a pocket route book for Android 6.0 and newer. Set up a walk, follow checkpoint cards, record splits and keep notes on your phone. You can use all four tabs offline. The app requests no permissions.
 
-Requires Android 6.0 (API 23) or later. The route is built into the app and works without GPS or an internet connection.
+<p>
+  <img src="docs/route.png" width="24%" alt="Stone arch checkpoint on the Meadow Loop">
+  <img src="docs/clock.png" width="24%" alt="Course clock with two checkpoint splits">
+  <img src="docs/journal.png" width="24%" alt="Field notes including a note migrated from 1.2">
+  <img src="docs/pack.png" width="24%" alt="Packing list with three items checked">
+</p>
 
-## Route
+## Try a walk
 
-Each card shows a landmark, the distance from the start, and directions for the next stretch. Tap **Mark control and continue** to advance one card. For example, the **Split oak** card at 240 m tells you to keep the oak on your right at the fork.
+Open **My routes** and pick **Practice loop** for a five-stop walkthrough. **Meadow Loop**, the original 1.4 km example, is also included. Both routes are samples. The landscape is an illustration, and you update your position manually. TrailDeck has no GPS tracking or live map.
 
-You can switch tabs or rotate your phone and return to the same card. The final card at **Meadow gate** shows **Loop complete**.
+| Tab | How to use it |
+| --- | --- |
+| Route | Tap **Next checkpoint**, use the back arrow or choose a stop in the itinerary. Each route remembers its current stop. |
+| Splits | Start the course clock and record a split whenever you reach a landmark. Pause for breaks, then tap **Finish & save**. Open a saved session to see or share elapsed and interval times. |
+| Notes | Add a note at the current checkpoint. Use a tag for trail conditions, weather, wildlife or gear. Search by text, place, route or tag. |
+| Pack | Customize the shared checklist before a trip. **Reset checks** clears the checkmarks and keeps the items. |
 
-## Splits
+Changing cards never starts or stops the clock. Switching to another route while timing labels new entries as manual splits. The globe in the header switches between the device language, English and Simplified Chinese.
 
-Tap **Start course clock** when you set off. At each checkpoint, open **Splits** and tap **Record split**. Each entry shows the total time since you started the clock, in minutes and seconds.
+## Make and exchange routes
 
-The clock and route cards work independently. Advancing a card leaves the clock running, and you choose when to record each split.
+Select **My routes → Create route**. Give the walk a name and add 2–32 landmarks, including the start and finish. Enter the cumulative distance from the start in whole meters. Begin at zero and increase the distance at each stop. Directions are optional. Backing out of the editor keeps a draft.
 
-## Notes
+Choose **Share route → Copy** or share through another app. To receive a route, use **My routes → Import text**, paste the entire itinerary, then review it and save a copy. Finish or discard an existing new-route draft first. You can try the importer with this example.
 
-Use **Notes** to jot down a missing marker, a muddy section, or another observation. Tap **Save field note** to keep it on your device. When you reopen the app, you can edit the saved note. Saving again replaces the previous text.
+```text
+TrailDeck · Garden circuit
+
+0 m · Entrance
+> Follow the garden path.
+
+250 m · Pond
+> Take the path back to the entrance.
+
+500 m · Entrance
+```
+
+## Updates and local data
+
+Install 1.3 over 1.2 to keep the old field note. It appears in **Notes** on first use. Routes, progress, times, notes and packing items live in app storage. Clearing app data or uninstalling removes them. Copy or share anything you want to keep before uninstalling. Sharing opens the Android chooser so you decide where to send the text.
+
+The published APK uses the same test signing certificate as version 1.2. The [release page](https://github.com/ZCYE4647/traildeck/releases/tag/v1.3) lists its SHA-256 digest.
+
+## Build and test
+
+Open the project in Android Studio or install JDK 17 and the Android SDK with Platform 35 and Build Tools 34.0.0. Set `ANDROID_HOME` or configure `sdk.dir` in `local.properties`. The Gradle wrapper and dependencies download on first use.
+
+```sh
+./gradlew hostTest lintRelease assembleDebug
+./gradlew assembleRelease
+```
+
+On Windows, use `.\gradlew.bat` in place of `./gradlew`. The five host test suites run without an emulator. They cover route validation, sharing and importing text, timer recovery, journal migration and list persistence. Find APKs under `build/outputs/apk/`. The release task runs R8 and produces an unsigned APK. Supply your own signing key for distribution. A locally signed build cannot update an installed release signed with a different key.

@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.TrailDeck" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#11634D</item>
+        <item name="android:windowBackground">#F6F6EF</item>
+        <item name="android:statusBarColor">#F6F6EF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#153D35</item>
+        <item name="android:colorPrimary">#153D35</item>
+        <item name="android:textColorPrimary">#163C34</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
